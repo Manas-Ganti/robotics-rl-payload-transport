@@ -37,6 +37,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 from env.solvability import Cell, astar, grid_to_world, inflate_occupancy, radius_to_cells
+from env.spaces import unscale_action
 
 
 # ---------------------------------------------------------------------------
@@ -162,7 +163,8 @@ class Nav2Policy:
         robot_xy = (env.robot.data.root_pos_w[:, :2] - env.scene.env_origins[:, :2]).cpu().numpy()
         yaws = env._robot_yaw().cpu().numpy()
 
-        actions = np.zeros((self.num_envs, 2), dtype=np.float32)
+        # Default to a true STOP; raw zeros would drive forward (see unscale_action).
+        actions = np.tile(unscale_action(0.0, 0.0, env.action_spec), (self.num_envs, 1))
 
         for env_id in range(self.num_envs):
             spec = env._terrain_specs[env_id]
@@ -241,7 +243,7 @@ class Nav2Policy:
         """
         path = self._paths[env_id]
         if not path:
-            return np.zeros(2, dtype=np.float32)
+            return unscale_action(0.0, 0.0, self._env.action_spec)
 
         target = self._advance_to_lookahead(env_id, robot_xy, path)
 
@@ -256,7 +258,11 @@ class Nav2Policy:
         alignment = max(0.0, 1.0 - abs(heading_error) / self.cfg.slow_down_angle_rad)
         lin_vel = float(np.clip(alignment, 0.0, 1.0))
 
-        return np.array([lin_vel, ang_vel], dtype=np.float32)
+        # The two values above are fractions of the configured maxima. Convert
+        # through the env's own action mapping so 0 really means stopped.
+        return unscale_action(
+            lin_vel * self.cfg.max_lin_vel, ang_vel * self.cfg.max_ang_vel, self._env.action_spec
+        )
 
     def _advance_to_lookahead(
         self, env_id: int, robot_xy: np.ndarray, path: List[Tuple[float, float]]

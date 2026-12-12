@@ -340,6 +340,8 @@ def run_smoke_test(env: Any, num_steps: int = 300) -> None:
     """
     import torch
 
+    from env.spaces import unscale_action
+
     print(f"\n=== SMOKE TEST: {num_steps} random-action steps ===")
 
     # Action 0 is NOT "stop": each action dim maps [-1, 1] onto its velocity
@@ -629,6 +631,32 @@ def run_smoke_test(env: Any, num_steps: int = 300) -> None:
               f"(spread {above.std().item():.3f}); parked drift median {drift.median().item():.3f} m, "
               f"max {drift.max().item():.3f} m; thrown {int(thrown.sum().item())}/{env.num_envs}  [mu 0.7, STOP cmd]")
     above_flat, above_slope = rest[0.0][0], rest[10.0][0]
+
+    # Climb probe: the probes above only park. The baseline needed ~5x longer on
+    # 10 deg and stalled at 12 deg, below the computed torque limit. Low wheel
+    # speed means the motor is saturated; on-target wheels with a slow body mean
+    # the tyres slip.
+    # VERIFY ON ARC: ArticulationData.applied_torque is only an estimate for
+    # implicit actuators.
+    drive = stop.clone()
+    drive[:, 0] = float(unscale_action(1.0, 0.0, env.action_spec)[0])
+    wheel_ids = env._wheel_joint_ids
+    for slope in (0.0, 5.0, 10.0, 12.0, 15.0):
+        env.set_forced_params(base.with_overrides(friction_coeff=0.7, slope_angle_deg=slope))
+        env.reset()
+        uphill = env._robot_yaw().abs() < math.pi / 4   # yaw 0 faces uphill (+x)
+        if not bool(uphill.any()):
+            print(f"  climb probe {slope:>4.0f} deg: no uphill-facing envs")
+            continue
+        for _ in range(100):
+            env.step(drive)
+        w_act = env.robot.data.joint_vel[uphill][:, wheel_ids].abs().median().item()
+        w_tgt = env._last_wheel_targets[uphill].abs().median().item()
+        torque = env.robot.data.applied_torque[uphill][:, wheel_ids].abs().median().item()
+        vx = env.robot.data.root_lin_vel_b[uphill, 0].median().item()
+        print(f"  climb probe {slope:>4.0f} deg: cmd 1.00 m/s -> body vx {vx:.2f}; wheel "
+              f"{w_act:.2f} / {w_tgt:.2f} rad/s; torque {torque:.1f} N·m "
+              f"({int(uphill.sum().item())} uphill envs, after 2 s)")
 
     # Slide test: parked on 15 deg (tan = 0.27). Effective tyre-floor friction
     # below 0.27 MUST slide; above it MUST hold. Measures the friction the

@@ -289,6 +289,20 @@ def scale_action(raw_action: np.ndarray, spec: ActionSpec) -> np.ndarray:
     return out.squeeze() if out.shape[0] == 1 else out
 
 
+def unscale_action(lin_vel: float, ang_vel: float, spec: ActionSpec) -> np.ndarray:
+    """Inverse of :func:`scale_action`: velocity command -> raw action.
+
+    Scripted controllers must go through this. With an asymmetric range a raw
+    0.0 is NOT zero velocity (lin [-0.5, 1.5] -> 0.5 m/s).
+    """
+    out = np.empty(ACTION_DIM, dtype=np.float32)
+    ranges = (spec.lin_vel_range, spec.ang_vel_range)
+    for i, (value, (lo, hi)) in enumerate(zip((lin_vel, ang_vel), ranges)):
+        mid, half = (hi + lo) / 2.0, (hi - lo) / 2.0
+        out[i] = np.clip((value - mid) / half / spec.scale, -1.0, 1.0)
+    return out
+
+
 def differential_drive_wheel_speeds(
     lin_vel: float,
     ang_vel: float,
