@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "experiment": {
+    "name": "robust-transport-nav",
+    "run_name": "r2_slope_s42",
+    "notes": "",
+    "tags": [
+      "phase1",
+      "reward_v1"
+    ]
+  },
+  "phases": {
+    "enable_slope": true,
+    "enable_sensor_noise": false,
+    "enable_reward_v2": false,
+    "enable_inferred_payload": false
+  },
+  "sim": {
+    "dt": 0.005,
+    "decimation": 4,
+    "device": "cuda:0",
+    "use_fabric": true,
+    "physx": {
+      "solver_position_iteration_count": 4,
+      "solver_velocity_iteration_count": 0,
+      "gpu_max_rigid_contact_count": 8388608,
+      "gpu_found_lost_pairs_capacity": 4194304
+    }
+  },
+  "env": {
+    "num_envs": 2048,
+    "env_spacing": 12.0,
+    "episode_length_s": 30.0,
+    "goal_tolerance_m": 0.5,
+    "collision_force_threshold": 1.0,
+    "min_start_goal_distance_m": 6.0,
+    "terrain_size_m": 10.0,
+    "ground_thickness_m": 1.0,
+    "grid_resolution_m": 0.25
+  },
+  "robot_config": "configs/robot.yaml",
+  "action": {
+    "lin_vel_range": [
+      -0.5,
+      1.5
+    ],
+    "ang_vel_range": [
+      -1.5,
+      1.5
+    ],
+    "scale": 1.0
+  },
+  "observations": {
+    "use_depth": true,
+    "use_goal_pose": true,
+    "use_proprioception": true,
+    "use_payload_mass": true,
+    "clip_range": [
+      -10.0,
+      10.0
+    ],
+    "normalize": true,
+    "payload_mass_norm_kg": 100.0
+  },
+  "domain": {
+    "train": {
+      "obstacle_density": [
+        0.2,
+        0.6
+      ],
+      "slope_angle_deg": [
+        0.0,
+        10.0
+      ],
+      "friction_coeff": [
+        0.4,
+        0.9
+      ],
+      "payload_mass_kg": [
+        10.0,
+        45.0
+      ],
+      "depth_dropout_prob": [
+        0.0,
+        0.05
+      ],
+      "depth_noise_std": [
+        0.0,
+        0.02
+      ]
+    },
+    "resample": "episode"
+  },
+  "terrain": {
+    "obstacle_radius_range_m": [
+      0.3,
+      0.7
+    ],
+    "obstacle_height_m": 0.6,
+    "border_margin_m": 0.5,
+    "max_obstacle_area_fraction": 0.3,
+    "max_obstacles_per_env": 48,
+    "start_goal_clearance_m": 1.0,
+    "max_generation_attempts": 100
+  },
+  "solvability": {
+    "robot_radius_m": 0.55,
+    "connectivity": 8,
+    "require_clearance": true
+  },
+  "reward": {
+    "version": "v1",
+    "terms": {
+      "goal_reached": {
+        "enabled": true,
+        "weight": 200.0
+      },
+      "collision": {
+        "enabled": true,
+        "weight": 100.0
+      },
+      "step_cost": {
+        "enabled": true,
+        "weight": 0.05
+      },
+      "progress_shaping": {
+        "enabled": true,
+        "weight": 10.0,
+        "clip_per_step": 1.0
+      },
+      "action_rate": {
+        "enabled": false,
+        "weight": 0.05
+      },
+      "jerk": {
+        "enabled": false,
+        "weight": 0.02
+      },
+      "energy_under_load": {
+        "enabled": false,
+        "weight": 0.01
+      }
+    },
+    "payload_mass_norm_kg": 45.0
+  },
+  "algo": {
+    "name": "ppo",
+    "library": "rsl_rl",
+    "ppo": {
+      "num_steps_per_env": 24,
+      "max_iterations": 3000,
+      "save_interval": 100,
+      "empirical_normalization": true,
+      "policy": {
+        "init_noise_std": 1.0,
+        "actor_hidden_dims": [
+          512,
+          256,
+          128
+        ],
+        "critic_hidden_dims": [
+          512,
+          256,
+          128
+        ],
+        "activation": "elu"
+      },
+      "algorithm": {
+        "value_loss_coef": 1.0,
+        "use_clipped_value_loss": true,
+        "clip_param": 0.2,
+        "entropy_coef": 0.001,
+        "num_learning_epochs": 5,
+        "num_mini_batches": 4,
+        "learning_rate": 0.001,
+        "schedule": "adaptive",
+        "gamma": 0.99,
+        "lam": 0.95,
+        "desired_kl": 0.01,
+        "max_grad_norm": 1.0
+      }
+    },
+    "sac": {
+      "max_iterations": 3000,
+      "save_interval": 100,
+      "batch_size": 4096,
+      "replay_buffer_size": 1000000,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "tau": 0.005,
+      "alpha": 0.2,
+      "learning_starts": 10000,
+      "actor_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "critic_hidden_dims": [
+        512,
+        256,
+        128
+      ]
+    }
+  },
+  "logging": {
+    "wandb": {
+      "enabled": true,
+      "project": "robust-transport-nav",
+      "entity": null,
+      "mode": "online"
+    },
+    "log_dir": "results/runs",
+    "video": false,
+    "video_interval_iters": 500,
+    "video_length_steps": 300
+  },
+  "robot": {
+    "name": "carter_v1",
+    "cfg_import_path": "env.robots.make_diff_drive_cfg",
+    "nucleus_asset": "Robots/Carter/carter_v1.usd",
+    "usd_path": "/home/manasganti/isaac_assets/carter/carter_v1.usd",
+    "drive_type": "differential",
+    "wheel_radius_m": 0.24,
+    "wheel_base_m": 0.5384,
+    "left_wheel_joint": "left_wheel",
+    "right_wheel_joint": "right_wheel",
+    "max_wheel_speed_rad_s": 6.3,
+    "actuator": {
+      "stiffness": 0.0,
+      "damping": null,
+      "effort_limit_sim": 37.2
+    },
+    "tire_friction": "match_ground",
+    "spawn_height_m": 0.26,
+    "base_mass_kg": 76.2,
+    "base_body_name": "chassis_link"
+  },
+  "payload": {
+    "enabled": true,
+    "attach_mode": "deck_link",
+    "shape": "box",
+    "size_m": [
+      0.4,
+      0.3,
+      0.2
+    ],
+    "offset_m": [
+      -0.12,
+      0.0,
+      0.508
+    ]
+  },
+  "sensors": {
+    "modality": "analytic_lidar",
+    "analytic_lidar": {
+      "boundary_as_obstacle": true
+    },
+    "raycaster": {
+      "num_rays": 64,
+      "horizontal_fov_deg": 180.0,
+      "max_range_m": 8.0,
+      "min_range_m": 0.05,
+      "height_offset_m": 0.1,
+      "update_period_s": 0.02
+    },
+    "camera": {
+      "width": 64,
+      "height": 48,
+      "horizontal_fov_deg": 90.0,
+      "max_range_m": 8.0,
+      "data_type": "distance_to_image_plane",
+      "update_period_s": 0.02
+    },
+    "contact": {
+      "enabled": true,
+      "history_length": 3,
+      "track_air_time": false
+    },
+    "degradation": {
+      "dropout_fill_value": "max_range",
+      "noise_type": "gaussian",
+      "apply_before_normalization": true
+    }
+  }
+}

@@ -1,0 +1,112 @@
+[arc_env] job=1081578 node=fal047 partition=l40s_normal_q
+[arc_env] python=/home/manasganti/miniconda3/envs/rtn/bin/python (Python 3.10.20)
+[arc_env] gpu=NVIDIA L40S, 46068 MiB
+[arc_env] git=f1057e5
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/manasganti/IsaacLab/apps/isaaclab.python.headless.kit
+[Warning] [simulation_app.simulation_app] Modules: ['omni.kit_app'] were loaded before SimulationApp was started and might not be loaded correctly.
+[Warning] [simulation_app.simulation_app] Please check to make sure no extra omniverse or pxr modules are imported before the call to SimulationApp(...)
+Loading user config located at: '/home/manasganti/miniconda3/envs/rtn/lib/python3.10/site-packages/omni/data/Kit/Isaac-Sim/4.5/user.config.json'
+[Info] [carb] Logging to file: /home/manasganti/miniconda3/envs/rtn/lib/python3.10/site-packages/omni/logs/Kit/Isaac-Sim/4.5/kit_20261212_013019.log
+2026-12-12 06:30:19 [0ms] [Warning] [omni.kit.app.plugin] No crash reporter present, dumps uploading isn't available.
+2026-12-12 06:30:19 [74ms] [Warning] [omni.ext.plugin] [ext: rendering_modes] Extensions config 'extension.toml' doesn't exist '/home/manasganti/IsaacLab/apps/rendering_modes' or '/home/manasganti/IsaacLab/apps/rendering_modes/config'
+2026-12-12 06:30:23 [4,393ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-12 06:30:24 [4,958ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-12 06:30:25 [6,426ms] [Warning] [omni.datastore] OmniHub is inaccessible
+2026-12-12 06:30:26 [7,140ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-12 06:30:43 [23,723ms] [Warning] [carb.cudainterop.plugin] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-12-12 06:30:43 [23,723ms] [Warning] [carb.cudainterop.plugin] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-12-12 06:30:43 [23,723ms] [Warning] [carb.cudainterop.plugin] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 595.71.05     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA L40S                      | Yes: 0 |     | 46068   MB | 10de      | 0          |
+|     |                                  |        |     |            | 26b9      | d64d0aef.. |
+|     |                                  |        |     |            | 4a        |            |
+|=============================================================================================|
+| OS: 9.8 (Blue Onyx) rocky, Version: 9.08.1852795251, Kernel: 5.14.0-687.26.1.el9_8.x86_64
+| Processor: Intel(R) Xeon(R) Platinum 8462Y+
+| Cores: 64 | Logical Cores: 64
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 515479 | Free Memory: 469731
+| Total Page/Swap (MB): 16383 | Free Page/Swap: 16081
+|---------------------------------------------------------------------------------------------|
+2026-12-12 06:30:43 [24,038ms] [Warning] [gpu.foundation.plugin] ECC is enabled on physical device 0
+[override] robot.usd_path = '/home/manasganti/isaac_assets/carter/carter_v1.usd'
+Setting seed: 1234
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 1234
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Time taken for scene creation : 1.012338 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 256
+	Environment spacing   : 12.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-12-12 06:30:46 [26,996ms] [Warning] [isaaclab.assets.articulation.articulation] Not all actuators are configured! Total number of actuated joints not equal to number of joints available: 2 != 4.
+[INFO]: Time taken for simulation start : 1.774530 seconds
+[INFO]: Completed setting up the environment...
+ObservationSpec(total_dim=70)
+  [   0:  64] depth (64)
+  [  64:  67] goal_pose (3)
+  [  67:  69] proprioception (2)
+  [  69:  70] payload_mass (1)
+=== axis: obstacle_density ===
+  obstacle_density=0.2    [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  obstacle_density=0.4    [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  obstacle_density=0.6    [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  obstacle_density=0.7    [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  obstacle_density=0.8    [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  obstacle_density=0.9    [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  -> obstacle_density: UNDEFINED (retention=0.00, max_drop=0.00)
+=== axis: slope_angle_deg ===
+  slope_angle_deg=0      [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  slope_angle_deg=5      [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  slope_angle_deg=10     [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  slope_angle_deg=12     [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  slope_angle_deg=15     [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  slope_angle_deg=20     [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)  [INFEASIBLE: exceeds motor torque cap]
+  -> slope_angle_deg: UNDEFINED (retention=0.00, max_drop=0.00)
+=== axis: friction_coeff ===
+  friction_coeff=0.9    [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  friction_coeff=0.7    [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  friction_coeff=0.4    [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  friction_coeff=0.3    [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  friction_coeff=0.2    [ood  ] success=0.00 collision=0.57 timeout=0.43 path_eff=0.00 (n=100)
+  friction_coeff=0.1    [ood  ] success=0.00 collision=0.36 timeout=0.64 path_eff=0.00 (n=100)
+  -> friction_coeff: UNDEFINED (retention=0.00, max_drop=0.00)
+=== axis: payload_mass_kg ===
+  payload_mass_kg=10     [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  payload_mass_kg=25     [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  payload_mass_kg=45     [train] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  payload_mass_kg=55     [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  payload_mass_kg=70     [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  payload_mass_kg=90     [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  -> payload_mass_kg: UNDEFINED (retention=0.00, max_drop=0.00)
+Wrote:
+  results/eval/episodes_random_random.csv
+  results/eval/cells_random_random.csv
+  results/eval/summary_random_random.json
+==============================================================================
+OOD ROBUSTNESS SUMMARY -- policy: random
+==============================================================================
+axis                     in-dist       ood  retention  max drop          class
+------------------------------------------------------------------------------
+obstacle_density           0.000     0.000      0.000     0.000      undefined
+slope_angle_deg            0.000     0.000      0.000     0.000      undefined
+friction_coeff             0.000     0.000      0.000     0.000      undefined
+payload_mass_kg            0.000     0.000      0.000     0.000      undefined
+------------------------------------------------------------------------------
+slope_angle_deg: EXCLUDED as physically infeasible (motor torque cap): [20.0]
+retention = ood_success / in_dist_success   |   class: robust (>=0.9) / graceful / catastrophic (cliff)
+wall clock: 4.0 min
+==============================================================================

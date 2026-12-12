@@ -1,0 +1,98 @@
+[arc_env] job=1081580 node=fal042 partition=l40s_normal_q
+[arc_env] python=/home/manasganti/miniconda3/envs/rtn/bin/python (Python 3.10.20)
+[arc_env] gpu=NVIDIA L40S, 46068 MiB
+[arc_env] git=f1057e5
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/manasganti/IsaacLab/apps/isaaclab.python.headless.kit
+[Warning] [simulation_app.simulation_app] Modules: ['omni.kit_app'] were loaded before SimulationApp was started and might not be loaded correctly.
+[Warning] [simulation_app.simulation_app] Please check to make sure no extra omniverse or pxr modules are imported before the call to SimulationApp(...)
+Loading user config located at: '/home/manasganti/miniconda3/envs/rtn/lib/python3.10/site-packages/omni/data/Kit/Isaac-Sim/4.5/user.config.json'
+[Info] [carb] Logging to file: /home/manasganti/miniconda3/envs/rtn/lib/python3.10/site-packages/omni/logs/Kit/Isaac-Sim/4.5/kit_20261212_013750.log
+2026-12-12 06:37:50 [0ms] [Warning] [omni.kit.app.plugin] No crash reporter present, dumps uploading isn't available.
+2026-12-12 06:37:50 [34ms] [Warning] [omni.ext.plugin] [ext: rendering_modes] Extensions config 'extension.toml' doesn't exist '/home/manasganti/IsaacLab/apps/rendering_modes' or '/home/manasganti/IsaacLab/apps/rendering_modes/config'
+2026-12-12 06:37:54 [3,614ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-12 06:37:54 [3,780ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-12 06:37:54 [4,292ms] [Warning] [omni.datastore] OmniHub is inaccessible
+2026-12-12 06:37:55 [4,547ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-12 06:38:03 [12,534ms] [Warning] [carb.cudainterop.plugin] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-12-12 06:38:03 [12,534ms] [Warning] [carb.cudainterop.plugin] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-12-12 06:38:03 [12,534ms] [Warning] [carb.cudainterop.plugin] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 595.71.05     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA L40S                      | Yes: 0 |     | 46068   MB | 10de      | 0          |
+|     |                                  |        |     |            | 26b9      | 78fdb66a.. |
+|     |                                  |        |     |            | ca        |            |
+|=============================================================================================|
+| OS: 9.8 (Blue Onyx) rocky, Version: 9.08.1852795251, Kernel: 5.14.0-687.26.1.el9_8.x86_64
+| Processor: Intel(R) Xeon(R) Platinum 8462Y+
+| Cores: 64 | Logical Cores: 64
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 515479 | Free Memory: 457258
+| Total Page/Swap (MB): 16383 | Free Page/Swap: 16162
+|---------------------------------------------------------------------------------------------|
+2026-12-12 06:38:03 [12,841ms] [Warning] [gpu.foundation.plugin] ECC is enabled on physical device 0
+[override] robot.usd_path = '/home/manasganti/isaac_assets/carter/carter_v1.usd'
+[override] phases.enable_slope = True
+[override] algo.ppo.algorithm.entropy_coef = 0.001
+=== Building environment ===
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Time taken for scene creation : 1.763803 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 2048
+	Environment spacing   : 12.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-12-12 06:38:08 [17,551ms] [Warning] [isaaclab.assets.articulation.articulation] Not all actuators are configured! Total number of actuated joints not equal to number of joints available: 2 != 4.
+[INFO]: Time taken for simulation start : 6.579887 seconds
+[INFO]: Completed setting up the environment...
+ObservationSpec(total_dim=70)
+  [   0:  64] depth (64)
+  [  64:  67] goal_pose (3)
+  [  67:  69] proprioception (2)
+  [  69:  70] payload_mass (1)
+action_dim = 2
+num_envs   = 2048
+device     = cuda:0
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: manasganti (manasganti-virginia-tech) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in results/runs/r2_slope_s42/wandb/run-20261212_013820-r2_slope_s42
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run r2_slope_s42
+wandb: ⭐️ View project at https://wandb.ai/manasganti-virginia-tech/robust-transport-nav
+wandb: 🚀 View run at https://wandb.ai/manasganti-virginia-tech/robust-transport-nav/runs/r2_slope_s42
+W&B run: r2_slope_s42
+Logging to results/runs/r2_slope_s42
+Actor MLP: Sequential(
+  (0): Linear(in_features=70, out_features=512, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=512, out_features=256, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=256, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=2, bias=True)
+)
+Critic MLP: Sequential(
+  (0): Linear(in_features=70, out_features=512, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=512, out_features=256, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=256, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+No checkpoint in this run dir -- starting fresh.
+=== Training 3000 iterations (0/3000 done) ===

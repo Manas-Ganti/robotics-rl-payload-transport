@@ -1,0 +1,109 @@
+[arc_env] job=1081528 node=fal037 partition=l40s_normal_q
+[arc_env] python=/home/manasganti/miniconda3/envs/rtn/bin/python (Python 3.10.20)
+[arc_env] gpu=NVIDIA L40S, 46068 MiB
+[arc_env] git=f1057e5
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/manasganti/IsaacLab/apps/isaaclab.python.headless.kit
+[Warning] [simulation_app.simulation_app] Modules: ['omni.kit_app'] were loaded before SimulationApp was started and might not be loaded correctly.
+[Warning] [simulation_app.simulation_app] Please check to make sure no extra omniverse or pxr modules are imported before the call to SimulationApp(...)
+Loading user config located at: '/home/manasganti/miniconda3/envs/rtn/lib/python3.10/site-packages/omni/data/Kit/Isaac-Sim/4.5/user.config.json'
+[Info] [carb] Logging to file: /home/manasganti/miniconda3/envs/rtn/lib/python3.10/site-packages/omni/logs/Kit/Isaac-Sim/4.5/kit_20261212_012418.log
+2026-12-12 06:24:18 [0ms] [Warning] [omni.kit.app.plugin] No crash reporter present, dumps uploading isn't available.
+2026-12-12 06:24:18 [42ms] [Warning] [omni.ext.plugin] [ext: rendering_modes] Extensions config 'extension.toml' doesn't exist '/home/manasganti/IsaacLab/apps/rendering_modes' or '/home/manasganti/IsaacLab/apps/rendering_modes/config'
+2026-12-12 06:24:23 [4,859ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-12 06:24:24 [5,578ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-12 06:24:25 [7,262ms] [Warning] [omni.datastore] OmniHub is inaccessible
+2026-12-12 06:24:28 [9,725ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-12 06:24:49 [30,759ms] [Warning] [carb.cudainterop.plugin] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-12-12 06:24:49 [30,759ms] [Warning] [carb.cudainterop.plugin] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-12-12 06:24:49 [30,759ms] [Warning] [carb.cudainterop.plugin] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 595.71.05     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA L40S                      | Yes: 0 |     | 46068   MB | 10de      | 0          |
+|     |                                  |        |     |            | 26b9      | 902c3f2e.. |
+|     |                                  |        |     |            | 61        |            |
+|=============================================================================================|
+| OS: 9.8 (Blue Onyx) rocky, Version: 9.08.0, Kernel: 5.14.0-687.26.1.el9_8.x86_64
+| Processor: Intel(R) Xeon(R) Platinum 8462Y+
+| Cores: 64 | Logical Cores: 64
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 515479 | Free Memory: 499286
+| Total Page/Swap (MB): 16383 | Free Page/Swap: 16216
+|---------------------------------------------------------------------------------------------|
+2026-12-12 06:24:49 [31,048ms] [Warning] [gpu.foundation.plugin] ECC is enabled on physical device 0
+[override] robot.usd_path = '/home/manasganti/isaac_assets/carter/carter_v1.usd'
+=== Building environment ===
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Time taken for scene creation : 2.192786 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 64
+	Environment spacing   : 12.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-12-12 06:24:54 [36,281ms] [Warning] [isaaclab.assets.articulation.articulation] Not all actuators are configured! Total number of actuated joints not equal to number of joints available: 2 != 4.
+[INFO]: Time taken for simulation start : 3.204787 seconds
+[INFO]: Completed setting up the environment...
+ObservationSpec(total_dim=70)
+  [   0:  64] depth (64)
+  [  64:  67] goal_pose (3)
+  [  67:  69] proprioception (2)
+  [  69:  70] payload_mass (1)
+action_dim = 2
+num_envs   = 64
+device     = cuda:0
+=== SMOKE TEST: 300 random-action steps ===
+  joints : ['left_wheel', 'right_wheel', 'rear_pivot', 'rear_axle']
+  bodies : ['chassis_link', 'left_wheel_link', 'right_wheel_link', 'rear_pivot_link', 'com_offset', 'imu', 'payload', 'rear_wheel_link']
+  actuator[wheels] joints=['left_wheel', 'right_wheel'] stiffness=[0.0, 0.0] damping=[1000000.0625, 1000000.0625] effort_limit=[37.20000076293945, 37.20000076293945]
+  footprint radius  : 0.443 m (solvability.robot_radius_m = 0.550)
+  step    0 | reward  -0.049 | term    0 | trunc    0
+  step   50 | reward  +0.028 | term    0 | trunc    0
+  step  100 | reward  +0.039 | term    0 | trunc    0
+  step  150 | reward  +0.028 | term    0 | trunc    0
+  step  200 | reward  +0.015 | term    0 | trunc    0
+  step  250 | reward  +0.012 | term    0 | trunc    0
+--- SMOKE TEST RESULTS ---
+  mean displacement : 2.874 m
+  max  displacement : 9.706 m
+  mean depth (norm) : 0.547
+  payload spread    : 10.02 - 44.73 kg
+  friction spread   : 0.41 - 0.88
+  slope spread      : 0.00 - 0.00 deg
+  obstacle pose err : 0.000 m (max |sim - spec| over active obstacles)
+  friction (PhysX)  : 0.41 - 0.88
+  payload link mass : 10.02 - 44.73 kg (robot total 86.2 - 120.9 kg)
+  episodes ended    : 13 (13 by collision)
+  start edge dist   : min 0.62 m over all envs; tilted envs: []
+  spawn settle      : dropped +0.020 m, max tilt 0.9 deg (0.5 s idle); light-half max 0.8, heavy-half max 0.9; 0 envs > 20 deg (gravity-x sign at worst tilt: [])
+  wheel tracking    : |target| 6.25 rad/s -> |achieved| 6.16 rad/s (ratio 0.99; low -> motor too weak, ~1 but slow -> slip/radius)
+  forward probe     : cmd 1.50 m/s -> body vx 0.88, |vy| 0.00 m/s; moved +0.82 m along heading, 0.23 m sideways (1 s)
+  turn probe        : cmd +1.50 rad/s -> body wz +1.05 rad/s
+  directed drive    : 167 ended | 53 success | 114 obstacle contacts | 0 edge exits
+  tyre friction     : 0.41 - 0.88 (robot contact shapes; config match_ground)
+  friction probe    : launch slip 0.48 at mu=0.9 vs 0.91 at mu=0.1 (must differ -- else the friction axis is inert)
+  throw sweep (deg:thrown/64) : 2:0  4:0  5:0  6:0  8:0  10:0  12:0  14:0  15:0  16:0  18:4
+  slope rest    0 deg: root above expected ground 0.240 m (spread 0.000); parked drift median 0.001 m, max 0.001 m; thrown 0/64  [mu 0.7, STOP cmd]
+  slope rest    5 deg: root above expected ground 0.241 m (spread 0.000); parked drift median 0.017 m, max 0.026 m; thrown 0/64  [mu 0.7, STOP cmd]
+  slope rest    5 deg: root above expected ground 0.241 m (spread 0.000); parked drift median 0.015 m, max 0.025 m; thrown 0/64  [mu 0.7, STOP cmd]
+  slope rest   10 deg: root above expected ground 0.244 m (spread 0.000); parked drift median 0.042 m, max 0.057 m; thrown 0/64  [mu 0.7, STOP cmd]
+  slope rest   10 deg: root above expected ground 0.244 m (spread 0.000); parked drift median 0.039 m, max 0.057 m; thrown 0/64  [mu 0.7, STOP cmd]
+  slope rest   15 deg: root above expected ground 0.248 m (spread 0.000); parked drift median 0.069 m, max 0.201 m; thrown 0/64  [mu 0.7, STOP cmd]
+  slope rest   15 deg: root above expected ground 0.248 m (spread 0.000); parked drift median 0.074 m, max 0.189 m; thrown 0/64  [mu 0.7, STOP cmd]
+  slide test 10 deg : parked drift in 1 s: median 0.519 m at mu 0.1 (must SLIDE) vs 0.041 m at mu 0.9 (must HOLD)
+  rays hitting      : 91.3% (normalized range < max)
+--- INTERPRET ---
+  FAIL: parked robots (STOP command) drift at 15 deg with mu 0.7 (median 0.07 m in 1 s) -- they cannot hold position.
+  (no FAIL lines above means Phase 0 bring-up passed)
