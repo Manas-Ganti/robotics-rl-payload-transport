@@ -1,0 +1,150 @@
+{
+  "policy": "rl",
+  "wall_clock_s": 178.43929028511047,
+  "episodes_per_cell": 100,
+  "seed": 1234,
+  "profiles": {
+    "obstacle_density": {
+      "axis": "obstacle_density",
+      "values": [
+        0.2,
+        0.4,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "success_rates": [
+        0.97,
+        0.93,
+        0.88,
+        0.92,
+        0.91,
+        0.88
+      ],
+      "regimes": [
+        "train",
+        "train",
+        "train",
+        "ood",
+        "ood",
+        "ood"
+      ],
+      "in_distribution_mean": 0.9266666666666666,
+      "ood_mean": 0.9033333333333333,
+      "retention": 0.9748201438848921,
+      "max_drop": 0.050000000000000044,
+      "max_drop_at": 0.6,
+      "classification": "robust",
+      "cliff_threshold": 0.25,
+      "infeasible_values": []
+    },
+    "slope_angle_deg": {
+      "axis": "slope_angle_deg",
+      "values": [
+        0.0,
+        5.0,
+        10.0,
+        12.0,
+        15.0,
+        20.0
+      ],
+      "success_rates": [
+        0.9,
+        0.96,
+        0.98,
+        0.59,
+        0.03,
+        0.0
+      ],
+      "regimes": [
+        "train",
+        "train",
+        "train",
+        "ood",
+        "ood",
+        "ood"
+      ],
+      "in_distribution_mean": 0.9466666666666667,
+      "ood_mean": 0.31,
+      "retention": 0.3274647887323944,
+      "max_drop": 0.5599999999999999,
+      "max_drop_at": 15.0,
+      "classification": "catastrophic",
+      "cliff_threshold": 0.25,
+      "infeasible_values": [
+        20.0
+      ]
+    },
+    "friction_coeff": {
+      "axis": "friction_coeff",
+      "values": [
+        0.9,
+        0.7,
+        0.4,
+        0.3,
+        0.2,
+        0.1
+      ],
+      "success_rates": [
+        0.92,
+        0.89,
+        0.96,
+        0.97,
+        0.95,
+        0.7
+      ],
+      "regimes": [
+        "train",
+        "train",
+        "train",
+        "ood",
+        "ood",
+        "ood"
+      ],
+      "in_distribution_mean": 0.9233333333333333,
+      "ood_mean": 0.8733333333333334,
+      "retention": 0.9458483754512637,
+      "max_drop": 0.25,
+      "max_drop_at": 0.1,
+      "classification": "catastrophic",
+      "cliff_threshold": 0.25,
+      "infeasible_values": []
+    },
+    "payload_mass_kg": {
+      "axis": "payload_mass_kg",
+      "values": [
+        10.0,
+        25.0,
+        45.0,
+        55.0,
+        70.0,
+        90.0
+      ],
+      "success_rates": [
+        0.95,
+        0.97,
+        0.86,
+        0.83,
+        0.79,
+        0.75
+      ],
+      "regimes": [
+        "train",
+        "train",
+        "train",
+        "ood",
+        "ood",
+        "ood"
+      ],
+      "in_distribution_mean": 0.9266666666666666,
+      "ood_mean": 0.79,
+      "retention": 0.8525179856115108,
+      "max_drop": 0.10999999999999999,
+      "max_drop_at": 45.0,
+      "classification": "graceful",
+      "cliff_threshold": 0.25,
+      "infeasible_values": []
+    }
+  }
+}

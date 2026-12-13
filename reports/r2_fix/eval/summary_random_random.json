@@ -1,0 +1,150 @@
+{
+  "policy": "random",
+  "wall_clock_s": 238.0652871131897,
+  "episodes_per_cell": 100,
+  "seed": 1234,
+  "profiles": {
+    "obstacle_density": {
+      "axis": "obstacle_density",
+      "values": [
+        0.2,
+        0.4,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "regimes": [
+        "train",
+        "train",
+        "train",
+        "ood",
+        "ood",
+        "ood"
+      ],
+      "in_distribution_mean": 0.0,
+      "ood_mean": 0.0,
+      "retention": 0.0,
+      "max_drop": 0.0,
+      "max_drop_at": null,
+      "classification": "undefined",
+      "cliff_threshold": 0.25,
+      "infeasible_values": []
+    },
+    "slope_angle_deg": {
+      "axis": "slope_angle_deg",
+      "values": [
+        0.0,
+        5.0,
+        10.0,
+        12.0,
+        15.0,
+        20.0
+      ],
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "regimes": [
+        "train",
+        "train",
+        "train",
+        "ood",
+        "ood",
+        "ood"
+      ],
+      "in_distribution_mean": 0.0,
+      "ood_mean": 0.0,
+      "retention": 0.0,
+      "max_drop": 0.0,
+      "max_drop_at": null,
+      "classification": "undefined",
+      "cliff_threshold": 0.25,
+      "infeasible_values": [
+        20.0
+      ]
+    },
+    "friction_coeff": {
+      "axis": "friction_coeff",
+      "values": [
+        0.9,
+        0.7,
+        0.4,
+        0.3,
+        0.2,
+        0.1
+      ],
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "regimes": [
+        "train",
+        "train",
+        "train",
+        "ood",
+        "ood",
+        "ood"
+      ],
+      "in_distribution_mean": 0.0,
+      "ood_mean": 0.0,
+      "retention": 0.0,
+      "max_drop": 0.0,
+      "max_drop_at": null,
+      "classification": "undefined",
+      "cliff_threshold": 0.25,
+      "infeasible_values": []
+    },
+    "payload_mass_kg": {
+      "axis": "payload_mass_kg",
+      "values": [
+        10.0,
+        25.0,
+        45.0,
+        55.0,
+        70.0,
+        90.0
+      ],
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "regimes": [
+        "train",
+        "train",
+        "train",
+        "ood",
+        "ood",
+        "ood"
+      ],
+      "in_distribution_mean": 0.0,
+      "ood_mean": 0.0,
+      "retention": 0.0,
+      "max_drop": 0.0,
+      "max_drop_at": null,
+      "classification": "undefined",
+      "cliff_threshold": 0.25,
+      "infeasible_values": []
+    }
+  }
+}

@@ -1,0 +1,146 @@
+[arc_env] job=1082605 node=fal047 partition=l40s_normal_q
+[arc_env] python=/home/manasganti/miniconda3/envs/rtn/bin/python (Python 3.10.20)
+[arc_env] gpu=NVIDIA L40S, 46068 MiB
+[arc_env] git=d5d6cc0
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/manasganti/IsaacLab/apps/isaaclab.python.headless.kit
+[Warning] [simulation_app.simulation_app] Modules: ['omni.kit_app'] were loaded before SimulationApp was started and might not be loaded correctly.
+[Warning] [simulation_app.simulation_app] Please check to make sure no extra omniverse or pxr modules are imported before the call to SimulationApp(...)
+Loading user config located at: '/home/manasganti/miniconda3/envs/rtn/lib/python3.10/site-packages/omni/data/Kit/Isaac-Sim/4.5/user.config.json'
+[Info] [carb] Logging to file: /home/manasganti/miniconda3/envs/rtn/lib/python3.10/site-packages/omni/logs/Kit/Isaac-Sim/4.5/kit_20261212_052828.log
+2026-12-12 10:28:28 [0ms] [Warning] [omni.kit.app.plugin] No crash reporter present, dumps uploading isn't available.
+2026-12-12 10:28:28 [80ms] [Warning] [omni.ext.plugin] [ext: rendering_modes] Extensions config 'extension.toml' doesn't exist '/home/manasganti/IsaacLab/apps/rendering_modes' or '/home/manasganti/IsaacLab/apps/rendering_modes/config'
+2026-12-12 10:28:31 [3,231ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-12 10:28:32 [3,393ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-12 10:28:32 [3,857ms] [Warning] [omni.datastore] OmniHub is inaccessible
+2026-12-12 10:28:32 [4,088ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-12 10:28:40 [11,630ms] [Warning] [carb.cudainterop.plugin] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-12-12 10:28:40 [11,630ms] [Warning] [carb.cudainterop.plugin] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-12-12 10:28:40 [11,630ms] [Warning] [carb.cudainterop.plugin] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 595.71.05     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA L40S                      | Yes: 0 |     | 46068   MB | 10de      | 0          |
+|     |                                  |        |     |            | 26b9      | d64d0aef.. |
+|     |                                  |        |     |            | 4a        |            |
+|=============================================================================================|
+| OS: 9.8 (Blue Onyx) rocky, Version: 9.08.1768320623, Kernel: 5.14.0-687.26.1.el9_8.x86_64
+| Processor: Intel(R) Xeon(R) Platinum 8462Y+
+| Cores: 64 | Logical Cores: 64
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 515479 | Free Memory: 480354
+| Total Page/Swap (MB): 16383 | Free Page/Swap: 16082
+|---------------------------------------------------------------------------------------------|
+2026-12-12 10:28:40 [11,905ms] [Warning] [gpu.foundation.plugin] ECC is enabled on physical device 0
+[override] robot.usd_path = '/home/manasganti/isaac_assets/carter/carter_v1.usd'
+Setting seed: 1234
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 1234
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-12 10:28:41 [12,409ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPreviewSurface.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,409ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdUVTexture.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,409ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_float.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_float2.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_float3.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_float4.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_int.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_string.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_normal.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_point.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_vector.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdPrimvarReader_matrix.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+2026-12-12 10:28:41 [12,410ms] [Warning] [omni.usd] Warning: in GetNodeDiscoveryResults at line 136 of /builds/omniverse/usd-ci/USD/pxr/usd/usdShade/shaderDefUtils.cpp -- Unable to resolve info:sourceAsset </UsdTransform2d.info:mdl:sourceAsset> with value @UsdPreviewSurface.mdl@.
+
+[INFO]: Time taken for scene creation : 0.771320 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 256
+	Environment spacing   : 12.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-12-12 10:28:42 [13,630ms] [Warning] [isaaclab.assets.articulation.articulation] Not all actuators are configured! Total number of actuated joints not equal to number of joints available: 2 != 4.
+[INFO]: Time taken for simulation start : 1.329433 seconds
+[INFO]: Completed setting up the environment...
+ObservationSpec(total_dim=70)
+  [   0:  64] depth (64)
+  [  64:  67] goal_pose (3)
+  [  67:  69] proprioception (2)
+  [  69:  70] payload_mass (1)
+Nav2 baseline initialized in 'inproc_planner' mode
+
+=== axis: obstacle_density ===
+  obstacle_density=0.2    [train] success=0.96 collision=0.04 timeout=0.00 path_eff=1.00 (n=100)
+  obstacle_density=0.4    [train] success=0.91 collision=0.09 timeout=0.00 path_eff=1.00 (n=100)
+  obstacle_density=0.6    [train] success=0.94 collision=0.06 timeout=0.00 path_eff=1.00 (n=100)
+  obstacle_density=0.7    [ood  ] success=0.86 collision=0.14 timeout=0.00 path_eff=1.00 (n=100)
+  obstacle_density=0.8    [ood  ] success=0.90 collision=0.10 timeout=0.00 path_eff=1.00 (n=100)
+  obstacle_density=0.9    [ood  ] success=0.84 collision=0.16 timeout=0.00 path_eff=1.00 (n=100)
+  -> obstacle_density: ROBUST (retention=0.93, max_drop=0.08)
+
+=== axis: slope_angle_deg ===
+  slope_angle_deg=0      [train] success=0.94 collision=0.06 timeout=0.00 path_eff=1.00 (n=100)
+  slope_angle_deg=5      [train] success=0.75 collision=0.25 timeout=0.00 path_eff=1.00 (n=100)
+  slope_angle_deg=10     [train] success=0.09 collision=0.14 timeout=0.77 path_eff=1.00 (n=100)
+  slope_angle_deg=12     [ood  ] success=0.02 collision=0.50 timeout=0.48 path_eff=1.00 (n=100)
+  slope_angle_deg=15     [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)
+  slope_angle_deg=20     [ood  ] success=0.00 collision=1.00 timeout=0.00 path_eff=0.00 (n=100)  [INFEASIBLE: exceeds motor torque cap]
+  -> slope_angle_deg: CATASTROPHIC (retention=0.02, max_drop=0.66)
+
+=== axis: friction_coeff ===
+  friction_coeff=0.9    [train] success=0.95 collision=0.05 timeout=0.00 path_eff=1.00 (n=100)
+  friction_coeff=0.7    [train] success=0.94 collision=0.06 timeout=0.00 path_eff=1.00 (n=100)
+  friction_coeff=0.4    [train] success=0.71 collision=0.29 timeout=0.00 path_eff=1.00 (n=100)
+  friction_coeff=0.3    [ood  ] success=0.43 collision=0.57 timeout=0.00 path_eff=1.00 (n=100)
+  friction_coeff=0.2    [ood  ] success=0.42 collision=0.58 timeout=0.00 path_eff=0.99 (n=100)
+  friction_coeff=0.1    [ood  ] success=0.26 collision=0.50 timeout=0.24 path_eff=1.00 (n=100)
+  -> friction_coeff: CATASTROPHIC (retention=0.43, max_drop=0.28)
+
+=== axis: payload_mass_kg ===
+  payload_mass_kg=10     [train] success=0.96 collision=0.04 timeout=0.00 path_eff=1.00 (n=100)
+  payload_mass_kg=25     [train] success=0.98 collision=0.02 timeout=0.00 path_eff=1.00 (n=100)
+  payload_mass_kg=45     [train] success=0.95 collision=0.05 timeout=0.00 path_eff=1.00 (n=100)
+  payload_mass_kg=55     [ood  ] success=0.92 collision=0.08 timeout=0.00 path_eff=1.00 (n=100)
+  payload_mass_kg=70     [ood  ] success=0.90 collision=0.10 timeout=0.00 path_eff=1.00 (n=100)
+  payload_mass_kg=90     [ood  ] success=0.97 collision=0.03 timeout=0.00 path_eff=1.00 (n=100)
+  -> payload_mass_kg: ROBUST (retention=0.97, max_drop=0.03)
+
+Wrote:
+  results/eval/episodes_nav2_nav2_fix.csv
+  results/eval/cells_nav2_nav2_fix.csv
+  results/eval/summary_nav2_nav2_fix.json
+
+==============================================================================
+OOD ROBUSTNESS SUMMARY -- policy: nav2
+==============================================================================
+axis                     in-dist       ood  retention  max drop          class
+------------------------------------------------------------------------------
+obstacle_density           0.937     0.867      0.925     0.080         robust
+slope_angle_deg            0.593     0.010      0.017     0.660   catastrophic
+friction_coeff             0.867     0.370      0.427     0.280   catastrophic
+payload_mass_kg            0.963     0.930      0.965     0.030         robust
+------------------------------------------------------------------------------
+slope_angle_deg: EXCLUDED as physically infeasible (motor torque cap): [20.0]
+retention = ood_success / in_dist_success   |   class: robust (>=0.9) / graceful / catastrophic (cliff)
+wall clock: 6.5 min
+==============================================================================
