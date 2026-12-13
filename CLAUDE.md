@@ -31,6 +31,9 @@ to **out-of-distribution (OOD) terrain, friction, and payload** — benchmarked 
 - **Do not execute, pip install, or launch simulators locally.** Write code and configs
   only. Static review is fine; running is not.
 
+**Current results and open questions are in `docs/FINDINGS.md`.** Read it before
+quoting a number, and update it when new results arrive.
+
 **Before writing Isaac code or submitting an ARC job, read
 `docs/ISAAC_SIM_PLAYBOOK.md`.** It records every setup failure, Isaac Lab 2.1 API
 gotcha, verified number and open issue from bring-up (2026-09-24/25), so they are

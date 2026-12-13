@@ -316,6 +316,10 @@ mean anything), and (3) the trained policy, through the same harness.
 
 ## 9. OPEN issues (as of 2026-09-25)
 
+> **Update 2026-12-13:** the slope throws are fixed (0/64 thrown at 2-16 deg) and
+> friction is verified live. For current open issues see `docs/FINDINGS.md`. The
+> list below is kept as history.
+
 - **Slope 5° anomaly (Phase 1 eval, first run):** 0% success for RL, Nav2 *and* random,
   with large timeouts even for random, while 10° and 12° were fine. Not a tilt bug
   (slope probe passes). The per-episode breakdown (did robots move?) is still pending.
